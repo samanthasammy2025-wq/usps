@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USPS Tracking Status - Package Accepted</title>
+    <style>
+        /* Base Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f7f7f7;
+            color: #333;
+        }
+
+        /* Utility Top Bar (Desktop) */
+        .utility-bar {
+            display: none;
+            background-color: #fff;
+            padding: 5px 20px;
+            font-size: 11px;
+            color: #555;
+            border-bottom: 1px solid #eee;
+        }
+
+        .utility-bar-inner {
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .utility-bar span {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Mobile Header */
+        header.mobile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: #fff;
+            border-bottom: 2px solid #e71921;
+        }
+
+        .menu-icon, .search-icon {
+            font-size: 24px;
+            color: #333366;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            color: #333366;
+            font-style: italic;
+            letter-spacing: -1px;
+        }
+
+        /* Desktop Header */
+        .desktop-nav {
+            display: none;
+            background-color: #e2e2e2;
+            width: 100%;
+        }
+
+        .desktop-nav-inner {
+            display: flex;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .desktop-logo-area {
+            background-color: #fff;
+            padding: 10px 30px;
+            font-size: 28px;
+            font-weight: 900;
+            color: #333366;
+            font-style: italic;
+            letter-spacing: -1px;
+        }
+
+        .desktop-links {
+            display: flex;
+            list-style: none;
+            flex-grow: 1;
+        }
+
+        .desktop-links li {
+            padding: 15px 20px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #333;
+            cursor: pointer;
+        }
+        
+        .desktop-links li.active {
+            background-color: #333366;
+            color: white;
+            border-top: 3px solid #e71921;
+        }
+
+        /* Main Content Area */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            min-height: 80vh;
+        }
+
+        /* Top Tracking Header Section */
+        .tracking-header-top {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tracking-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .tracking-title-row h1 {
+            color: #333366;
+            font-size: 28px;
+        }
+
+        .tracking-title-row .links {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333366;
+        }
+
+        .tracking-title-row .links span {
+            color: #e71921;
+        }
+
+        .track-another-row {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .track-another {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333366;
+            cursor: pointer;
+        }
+
+        .track-another span {
+            color: #e71921;
+        }
+
+        .promo-banner {
+            background-color: #f1f1f1;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .promo-banner .dark-box {
+            background-color: #333366;
+            color: white;
+            padding: 10px 15px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .btn-learn {
+            background-color: #333366;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            margin-left: auto;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Results Card Area */
+        .results-container {
+            background-color: #fcfcfc;
+            border-top: 1px solid #eee;
+            padding: 30px 0;
+            margin-top: 20px;
+        }
+
+        .tracking-number-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .tracking-number-display {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333366;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tracking-number-display .number-bg {
+            background-color: #f1f1f1;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: normal;
+            color: #000;
+        }
+
+        .remove-link {
+            font-size: 14px;
+            color: #666;
+            cursor: pointer;
+        }
+
+        /* Status Content Columns */
+        .status-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .status-left {
+            flex: 1;
+        }
+
+        .status-left p {
+            font-size: 16px;
+            line-height: 1.5;
+            color: #333;
+            margin-bottom: 15px;
+            max-width: 90%;
+        }
+
+        .tracking-plus {
+            font-weight: bold;
+            color: #333366;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .tracking-plus span {
+            color: #e71921;
+        }
+
+        .status-right {
+            flex: 1;
+        }
+
+        .status-label {
+            font-weight: bold;
+            color: #333366;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .status-main {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .status-icon {
+            font-size: 24px;
+            color: #333366;
+            margin-top: 2px;
+        }
+
+        .status-text h2 {
+            font-size: 22px;
+            color: #000;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .status-details {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        .get-updates {
+            font-weight: bold;
+            color: #333366;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 15px;
+            display: inline-block;
+        }
+
+        .get-updates span {
+            color: #e71921;
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            margin-top: 30px;
+        }
+
+        .progress-label {
+            font-size: 14px;
+            font-weight: bold;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar-container {
+            display: flex;
+            gap: 5px;
+            height: 12px;
+            width: 100%;
+        }
+
+        .progress-segment {
+            flex: 1;
+            background-color: #d8d8d8; /* Gray inactive segments */
+        }
+
+        .progress-segment.active {
+            background-color: #333366; /* Blue active segment */
+        }
+
+        /* Desktop Media Query */
+        @media (min-width: 768px) {
+            .utility-bar {
+                display: block;
+            }
+
+            .mobile-header {
+                display: none;
+            }
+
+            .desktop-nav {
+                display: block;
+            }
+
+            .main-container {
+                padding: 40px;
+                margin-top: 20px;
+            }
+
+            .track-another-row {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .status-content {
+                flex-direction: row;
+            }
+
+            .status-left {
+                border-right: 1px solid transparent; /* Keeps spacing consistent if border needed later */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="mobile-header">
+        <div class="menu-icon">≡</div>
+        <div class="logo">USPS.COM</div>
+        <div class="search-icon">⚲</div>
+    </header>
+
+
+    <main class="main-container">
+        
+        <div class="tracking-header-top">
+            <div class="tracking-title-row">
+                <h1>USPS Tracking<sup>®</sup></h1>
+                <div class="links">Tracking &nbsp;|&nbsp; <a href="https://tools.usps.com/tracking/#" style="text-decoration: none; color: #333;">FAQs</a> <span>></span></div>
+            </div>
+
+            <div class="track-another-row">
+                
+                <div class="promo-banner">
+                    <div class="dark-box">⛟ Track Packages<br>Anytime, Anywhere</div>
+                    <div style="padding: 0 10px;">Get the free Informed Delivery® feature to receive<br>automated notifications on your packages</div>
+                    <button class="btn-learn">Learn More</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-container">
+            <div class="tracking-number-row">
+                <div class="tracking-number-display">
+                    Tracking Number <span class="number-bg">9400111298370377256000</span>
+                </div>
+            </div>
+
+            <div class="status-content">
+                <div class="status-left">
+                    <p>Your package has been accepted at our local Post Office facility. It is currently being processed and will be dispatched to its next transit destination shortly.</p>
+                    <div class="tracking-plus">USPS Tracking Plus® Available <span>v</span></div>
+                </div>
+
+                <div class="status-right">
+                    <div class="status-label">Status</div>
+                    
+                    <div class="status-main">
+                        <div class="status-icon">🕒</div>
+                        <div class="status-text">
+                            <h2>Package Accepted at Post Office - Pending Dispatch</h2>
+                            <div class="status-details">
+                                May 17, 2026 at 7:15 am<br>
+                                418 West Main Street, Magnolia, NC, 28453
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-section">
+                <div class="progress-label">Package Accepted</div>
+                <div class="progress-bar-container">
+                    <div class="progress-segment active"></div> <div class="progress-segment"></div>        <div class="progress-segment"></div>        <div class="progress-segment"></div>        </div>
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
